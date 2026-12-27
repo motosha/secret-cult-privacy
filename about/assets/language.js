@@ -1,5 +1,14 @@
 
 (() => {
+  const footer = document.querySelector('footer');
+  if (footer) {
+    const link = document.createElement('a');
+    link.href = 'https://motosha.github.io/secret-cult-privacy/impressum.html';
+    const language = document.documentElement.lang.split('-')[0];
+    link.textContent = ({de:'Impressum',pt:'Informação legal',fr:'Mentions légales',es:'Aviso legal',it:'Note legali',nl:'Juridische informatie',ja:'発行者情報',ko:'법적 고지',zh:'出版商信息'})[language] || 'Legal notice';
+    link.lang = ['de','pt','fr','es','it','nl','ja','ko','zh'].includes(language) ? language : 'en';
+    footer.append(link);
+  }
   const select=document.querySelector('#language');
   if(select) select.addEventListener('change',()=>location.assign(select.value));
   if(!document.body.hasAttribute('data-language-landing')) return;
